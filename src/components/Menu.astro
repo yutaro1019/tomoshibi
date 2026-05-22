@@ -1,0 +1,138 @@
+---
+const yakitori = [
+  { name: 'もも', kana: 'momo', price: 280 },
+  { name: 'つくね 黄身添え', kana: 'tsukune', price: 380 },
+  { name: 'せせり', kana: 'sesseri', price: 320 },
+  { name: '砂肝', kana: 'sunagimo', price: 260 },
+  { name: 'レバー', kana: 'reba', price: 280 },
+  { name: '皮 ぱりぱり焼き', kana: 'kawa', price: 240 },
+];
+
+const sakana = [
+  { name: '本日の刺身 三種盛り', kana: 'sashimi', price: 1800 },
+  { name: '炙りしめ鯖', kana: 'aburi shime saba', price: 980 },
+  { name: '出汁巻き玉子', kana: 'dashimaki', price: 780 },
+  { name: '揚げ出し豆腐', kana: 'agedashi tofu', price: 680 },
+];
+
+const nihonshu = [
+  { name: '〆張鶴 純', kana: 'Shimeharitsuru Jun', origin: '新潟', price: 880 },
+  { name: '醸し人九平次', kana: 'Kamoshibito Kuheiji', origin: '愛知', price: 1200 },
+  { name: '飛露喜 特撰純米', kana: 'Hiroki Tokusen', origin: '福島', price: 1500 },
+  { name: '而今 千本錦', kana: 'Jikon Senbon-Nishiki', origin: '三重', price: 1400 },
+];
+---
+
+<section id="menu" class="relative py-32 md:py-48">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <!-- セクション見出し -->
+    <div class="text-center mb-24">
+      <p class="text-xs tracking-[0.4em] text-[var(--color-tomoshibi)] mb-6 uppercase">Menu</p>
+      <h2 class="font-mincho text-5xl md:text-7xl font-bold text-[var(--color-kinari)] mb-4">お品書き</h2>
+      <div class="flex items-center justify-center gap-4 mt-8">
+        <div class="w-16 h-px bg-[var(--color-tomoshibi)]/40"></div>
+        <div class="w-2 h-2 rotate-45 bg-[var(--color-tomoshibi)]"></div>
+        <div class="w-16 h-px bg-[var(--color-tomoshibi)]/40"></div>
+      </div>
+    </div>
+
+    <!-- 料理写真の帯 -->
+    <div class="grid grid-cols-3 gap-2 mb-24">
+      <div class="relative aspect-[4/3] overflow-hidden group">
+        <img
+          src="https://images.unsplash.com/photo-1705359573325-f2006d5e459f?w=900&q=80&auto=format&fit=crop"
+          alt="焼鳥"
+          class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-sumi)]/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 font-mincho text-[var(--color-tomoshibi)] text-sm tracking-[0.3em]">焼鳥</div>
+      </div>
+      <div class="relative aspect-[4/3] overflow-hidden group">
+        <img
+          src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=900&q=80&auto=format&fit=crop"
+          alt="肴"
+          class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-sumi)]/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 font-mincho text-[var(--color-tomoshibi)] text-sm tracking-[0.3em]">肴</div>
+      </div>
+      <div class="relative aspect-[4/3] overflow-hidden group">
+        <img
+          src="https://images.unsplash.com/photo-1756260853158-a63f71b4bff6?w=900&q=80&auto=format&fit=crop"
+          alt="日本酒"
+          class="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+          loading="lazy"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-sumi)]/80 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 font-mincho text-[var(--color-tomoshibi)] text-sm tracking-[0.3em]">日本酒</div>
+      </div>
+    </div>
+
+    <!-- 焼き鳥 -->
+    <div class="mb-24">
+      <div class="flex items-baseline gap-6 mb-12 border-b border-[var(--color-suzu)]/30 pb-6">
+        <h3 class="font-mincho text-3xl md:text-4xl font-bold text-[var(--color-tomoshibi)]">焼鳥</h3>
+        <span class="text-xs tracking-[0.3em] text-[var(--color-suzu)] uppercase">Yakitori · 一本</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
+        {yakitori.map((item) => (
+          <div class="flex items-baseline justify-between gap-4 group">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mincho text-lg text-[var(--color-kinari)] group-hover:text-[var(--color-tomoshibi-glow)] transition-colors">{item.name}</span>
+              <span class="text-[10px] tracking-[0.2em] text-[var(--color-suzu)] uppercase hidden md:inline">{item.kana}</span>
+            </div>
+            <div class="flex items-baseline gap-2 flex-1 mx-4">
+              <div class="border-b border-dotted border-[var(--color-suzu)]/30 flex-1"></div>
+            </div>
+            <span class="font-mincho text-lg text-[var(--color-washi)]">¥{item.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 肴 -->
+    <div class="mb-24">
+      <div class="flex items-baseline gap-6 mb-12 border-b border-[var(--color-suzu)]/30 pb-6">
+        <h3 class="font-mincho text-3xl md:text-4xl font-bold text-[var(--color-tomoshibi)]">肴</h3>
+        <span class="text-xs tracking-[0.3em] text-[var(--color-suzu)] uppercase">Sakana</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
+        {sakana.map((item) => (
+          <div class="flex items-baseline justify-between gap-4 group">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mincho text-lg text-[var(--color-kinari)] group-hover:text-[var(--color-tomoshibi-glow)] transition-colors">{item.name}</span>
+            </div>
+            <div class="flex items-baseline gap-2 flex-1 mx-4">
+              <div class="border-b border-dotted border-[var(--color-suzu)]/30 flex-1"></div>
+            </div>
+            <span class="font-mincho text-lg text-[var(--color-washi)]">¥{item.price}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 日本酒 -->
+    <div>
+      <div class="flex items-baseline gap-6 mb-12 border-b border-[var(--color-suzu)]/30 pb-6">
+        <h3 class="font-mincho text-3xl md:text-4xl font-bold text-[var(--color-tomoshibi)]">日本酒</h3>
+        <span class="text-xs tracking-[0.3em] text-[var(--color-suzu)] uppercase">Sake · 一合</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
+        {nihonshu.map((item) => (
+          <div class="flex items-baseline justify-between gap-4 group">
+            <div class="flex flex-col gap-1">
+              <span class="font-mincho text-lg text-[var(--color-kinari)] group-hover:text-[var(--color-tomoshibi-glow)] transition-colors">{item.name}</span>
+              <span class="text-[10px] tracking-[0.25em] text-[var(--color-suzu)] uppercase">{item.kana} · {item.origin}</span>
+            </div>
+            <span class="font-mincho text-lg text-[var(--color-washi)] whitespace-nowrap">¥{item.price}</span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-12 text-xs tracking-[0.2em] text-[var(--color-suzu)] text-center font-mincho">
+        ※ 表示価格は税込です。 季節により銘柄が変わります。
+      </p>
+    </div>
+  </div>
+</section>

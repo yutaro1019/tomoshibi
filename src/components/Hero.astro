@@ -1,0 +1,78 @@
+---
+---
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <!-- 背景写真：夜の提灯 -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1554797589-7241bb691973?w=2000&q=80&auto=format&fit=crop"
+      alt=""
+      class="w-full h-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <!-- オーバーレイ：写真を程よく暗くして文字を読みやすく -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-sumi)]/70 via-[var(--color-sumi)]/50 to-[var(--color-sumi)]/85"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-[var(--color-sumi)]/80 via-transparent to-[var(--color-sumi)]/60"></div>
+
+  <!-- 提灯のグロー -->
+  <div class="absolute top-1/4 right-[15%] w-64 h-80 rounded-full bg-gradient-radial from-[var(--color-tomoshibi-glow)]/30 via-[var(--color-tomoshibi)]/10 to-transparent blur-3xl flicker"></div>
+  <div class="absolute bottom-1/4 left-[10%] w-48 h-48 rounded-full bg-gradient-radial from-[var(--color-aka)]/20 to-transparent blur-2xl flicker" style="animation-delay: 1.5s;"></div>
+
+  <!-- 背景のうっすらした漢字（装飾） -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+    <span class="font-mincho text-[40vw] md:text-[28vw] font-bold text-[var(--color-washi)]/[0.025] select-none leading-none">灯</span>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-12 gap-4 items-center pt-20 pb-10">
+
+    <!-- 左：縦書きタグライン -->
+    <div class="col-span-2 hidden md:flex flex-col items-start gap-8 fade-up" style="animation-delay: 0.2s; opacity: 0;">
+      <div class="vertical-rl font-mincho text-sm tracking-[0.4em] text-[var(--color-suzu)]">
+        二〇一八年創業
+      </div>
+      <div class="w-px h-32 bg-gradient-to-b from-[var(--color-tomoshibi)] to-transparent"></div>
+    </div>
+
+    <!-- 中央：メイン -->
+    <div class="col-span-12 md:col-span-7 fade-up" style="animation-delay: 0.5s; opacity: 0;">
+      <p class="text-[10px] md:text-xs tracking-[0.5em] text-[var(--color-tomoshibi)] mb-6 uppercase">Izakaya · Fushimi · Nagoya</p>
+      <h1 class="font-mincho font-bold text-[var(--color-kinari)] leading-[1.1] mb-8">
+        <span class="block text-5xl md:text-7xl lg:text-8xl">炭火と</span>
+        <span class="block text-5xl md:text-7xl lg:text-8xl ml-12 md:ml-24">日本酒の、</span>
+        <span class="block text-6xl md:text-8xl lg:text-9xl text-[var(--color-tomoshibi)]">隠れ家。</span>
+      </h1>
+      <p class="font-mincho text-base md:text-lg text-[var(--color-washi)]/80 leading-loose max-w-xl">
+        伏見の路地裏、提灯の灯りを目印に。<br>
+        備長炭で炙る地鶏と、蔵元から届いた季節の一献。<br>
+        ひと息つきに、ふらりと。
+      </p>
+      <div class="mt-12 flex flex-wrap gap-4">
+        <a href="#menu" class="group inline-flex items-center gap-3 px-8 py-4 bg-[var(--color-tomoshibi)] text-[var(--color-sumi)] font-mincho tracking-[0.2em] text-sm hover:bg-[var(--color-tomoshibi-glow)] transition-colors">
+          お品書きを見る
+          <span class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a href="#reservation" class="inline-flex items-center gap-3 px-8 py-4 border border-[var(--color-washi)]/30 text-[var(--color-washi)] font-mincho tracking-[0.2em] text-sm hover:border-[var(--color-tomoshibi)] hover:text-[var(--color-tomoshibi)] transition-colors">
+          ご予約
+        </a>
+      </div>
+    </div>
+
+    <!-- 右：縦書き営業案内 -->
+    <div class="col-span-12 md:col-span-3 hidden md:flex justify-end fade-up" style="animation-delay: 0.8s; opacity: 0;">
+      <div class="vertical-rl font-mincho text-sm tracking-[0.3em] text-[var(--color-washi)]/70 space-y-8 border-r border-[var(--color-suzu)]/30 pr-8">
+        <div>本日 営業中</div>
+        <div class="text-[var(--color-tomoshibi)]">十七時 ー 二十四時</div>
+        <div class="text-xs text-[var(--color-suzu)]">日曜定休</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スクロール促し -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--color-suzu)]">
+    <span class="text-[10px] tracking-[0.4em] uppercase">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-[var(--color-suzu)] to-transparent"></div>
+  </div>
+</section>

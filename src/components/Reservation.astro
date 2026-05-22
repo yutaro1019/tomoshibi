@@ -1,0 +1,109 @@
+---
+const AIR_RESERVE_URL = 'https://airrsv.net/tomoshibi-demo/calendar';
+const AIR_RESERVE_EMBED_SRC = 'https://airrsv.net/tomoshibi-demo/calendar/embed/';
+---
+
+<section id="reservation" class="relative py-32 md:py-48 bg-[var(--color-sumi)]">
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--color-tomoshibi)]/40 to-transparent"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <!-- セクション見出し -->
+    <div class="text-center mb-16">
+      <p class="text-xs tracking-[0.4em] text-[var(--color-tomoshibi)] mb-6 uppercase">Reservation</p>
+      <h2 class="font-mincho text-5xl md:text-7xl font-bold text-[var(--color-kinari)] mb-4">ご予約</h2>
+      <div class="flex items-center justify-center gap-4 mt-8">
+        <div class="w-16 h-px bg-[var(--color-tomoshibi)]/40"></div>
+        <div class="w-2 h-2 rotate-45 bg-[var(--color-tomoshibi)]"></div>
+        <div class="w-16 h-px bg-[var(--color-tomoshibi)]/40"></div>
+      </div>
+      <p class="font-mincho text-base md:text-lg text-[var(--color-washi)]/70 leading-loose max-w-2xl mx-auto mt-12">
+        お席のご用意のため、ご予約をおすすめしております。<br>
+        当日のご来店も、空席があればお気軽にどうぞ。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-8">
+      <!-- 左：予約方法 -->
+      <div class="col-span-12 md:col-span-4 space-y-6">
+        <!-- ネット予約 -->
+        <div class="border border-[var(--color-tomoshibi)]/40 p-8 bg-[var(--color-yoru)]">
+          <div class="font-mincho text-sm tracking-[0.3em] text-[var(--color-tomoshibi)] mb-4">其の一</div>
+          <h3 class="font-mincho text-2xl font-bold text-[var(--color-kinari)] mb-4">
+            ネット予約
+          </h3>
+          <p class="font-mincho text-sm text-[var(--color-washi)]/70 leading-loose mb-6">
+            実店舗では24時間いつでもお席を確保いただけます。<br>
+            右のカレンダーから日時をお選びください。
+          </p>
+          <p class="font-mincho text-xs text-[var(--color-suzu)] tracking-[0.15em]">
+            ▸ 即時確定 ・ 確認メール自動送信
+          </p>
+        </div>
+
+        <!-- 電話予約 -->
+        <div class="border border-[var(--color-suzu)]/30 p-8 bg-[var(--color-yoru)]">
+          <div class="font-mincho text-sm tracking-[0.3em] text-[var(--color-tomoshibi)] mb-4">其の二</div>
+          <h3 class="font-mincho text-2xl font-bold text-[var(--color-kinari)] mb-4">
+            お電話で
+          </h3>
+          <p class="font-mincho text-sm text-[var(--color-washi)]/70 leading-loose mb-6">
+            5名様以上、コース、ご相談のご予約は<br>
+            お電話にて承ります。
+          </p>
+          <span
+            class="block w-full text-center px-4 py-3 border border-[var(--color-suzu)]/40 text-[var(--color-suzu)] font-mincho text-sm tracking-[0.2em] cursor-default select-none"
+          >
+            000 - 000 - 0000（デモ）
+          </span>
+          <p class="mt-3 font-mincho text-xs text-[var(--color-suzu)] tracking-[0.15em] text-center">
+            営業時間内 17:00 - 24:00
+          </p>
+        </div>
+
+        <!-- 注意事項 -->
+        <div class="p-6 border-l-2 border-[var(--color-tomoshibi)]/40">
+          <p class="font-mincho text-xs text-[var(--color-suzu)] leading-loose tracking-wide">
+            ・ お席は二時間制とさせていただきます<br>
+            ・ 当日のキャンセルはご遠慮ください<br>
+            ・ ご来店が15分以上遅れる場合はご一報を
+          </p>
+        </div>
+      </div>
+
+      <!-- 右：Airリザーブ 予約カレンダー -->
+      <div class="col-span-12 md:col-span-8">
+        <div class="relative bg-[var(--color-kinari)] p-1 border border-[var(--color-tomoshibi)]/30">
+          <iframe
+            src={AIR_RESERVE_EMBED_SRC}
+            width="100%"
+            height="1000px"
+            style="border: none;"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"
+            title="居酒屋 灯火 予約カレンダー"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <!-- 別タブで開くフォールバック -->
+        <div class="mt-6 flex items-center justify-between flex-wrap gap-4">
+          <p class="font-mincho text-xs text-[var(--color-suzu)] tracking-wide">
+            カレンダーが表示されない場合はこちら →
+          </p>
+          <a
+            href={AIR_RESERVE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-tomoshibi)] text-[var(--color-sumi)] font-mincho text-sm tracking-[0.2em] hover:bg-[var(--color-tomoshibi-glow)] transition-colors"
+          >
+            予約ページを開く
+            <span class="transition-transform group-hover:translate-x-1">↗</span>
+          </a>
+        </div>
+
+        <p class="mt-4 font-mincho text-xs text-[var(--color-suzu)] tracking-wide text-right">
+          ※ これはデモサイトです。実際の予約はできません。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,125 @@
+---
+const navItems = [
+  { label: 'お品書き', href: '#menu' },
+  { label: '灯火について', href: '#about' },
+  { label: '店舗案内', href: '#info' },
+  { label: 'ご予約', href: '#reservation' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[var(--color-sumi)]/70 border-b border-[var(--color-suzu)]/20">
+  <!-- デモ告知バナー -->
+  <div class="w-full bg-[var(--color-aka)] text-[var(--color-kinari)] text-center py-1 px-4 text-[10px] md:text-xs font-mincho tracking-wide">
+    ⚠ これはポートフォリオ用のデモサイトです。実在する店舗・電話番号・予約機能ではありません。
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-baseline gap-2 group">
+      <span class="font-mincho text-2xl md:text-3xl font-bold text-[var(--color-kinari)] tracking-widest">灯火</span>
+      <span class="text-[10px] tracking-[0.3em] text-[var(--color-suzu)] uppercase">Tomoshibi</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-10">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class="font-mincho text-sm tracking-[0.2em] text-[var(--color-washi)] hover:text-[var(--color-tomoshibi)] transition-colors duration-500 relative group"
+        >
+          {item.label}
+          <span class="absolute -bottom-2 left-0 w-0 h-px bg-[var(--color-tomoshibi)] group-hover:w-full transition-all duration-500"></span>
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="https://airrsv.net/tomoshibi-demo/calendar"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hidden md:flex items-center gap-2 px-5 py-2 bg-[var(--color-tomoshibi)] text-[var(--color-sumi)] text-xs tracking-[0.15em] hover:bg-[var(--color-tomoshibi-glow)] transition-colors duration-500"
+    >
+      <span class="font-mincho">ネット予約</span>
+      <span>↗</span>
+    </a>
+
+    <button
+      id="menu-btn"
+      class="md:hidden text-[var(--color-kinari)]"
+      aria-label="メニューを開く"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- モバイルドロワーメニュー -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-40 flex-col items-center justify-center gap-10 bg-[var(--color-sumi)]/95 backdrop-blur-md"
+  style="display: none;"
+  aria-hidden="true"
+>
+  <button
+    id="drawer-close"
+    class="absolute top-6 right-6 text-[var(--color-suzu)] hover:text-[var(--color-kinari)] transition-colors"
+    aria-label="メニューを閉じる"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  </button>
+
+  <div class="mb-2 text-center">
+    <span class="font-mincho text-4xl font-bold text-[var(--color-kinari)] tracking-widest">灯火</span>
+  </div>
+  <div class="w-8 h-px bg-[var(--color-tomoshibi)]/60 mb-4"></div>
+
+  <nav class="flex flex-col items-center gap-8">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class="drawer-link font-mincho text-2xl tracking-[0.3em] text-[var(--color-kinari)] hover:text-[var(--color-tomoshibi)] transition-colors duration-300"
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="absolute bottom-8 text-[10px] tracking-[0.3em] text-[var(--color-suzu)] font-mincho">
+    デモサイト · Portfolio Demo
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement | null;
+  const drawer = document.getElementById('mobile-drawer') as HTMLElement | null;
+  const closeBtn = document.getElementById('drawer-close') as HTMLButtonElement | null;
+
+  function openDrawer(): void {
+    if (!drawer || !btn) return;
+    drawer.style.display = 'flex';
+    drawer.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'メニューを閉じる');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer(): void {
+    if (!drawer || !btn) return;
+    drawer.style.display = 'none';
+    drawer.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'メニューを開く');
+    document.body.style.overflow = '';
+  }
+
+  btn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+
+  drawer?.querySelectorAll('.drawer-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+</script>
